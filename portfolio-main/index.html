@@ -1,0 +1,699 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Shreya Shinde | Portfolio</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <style>
+    *{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+    scroll-behavior:smooth;
+    }
+    
+    body{
+    background:linear-gradient(to right,#0f0c29,#302b63,#24243e);
+    color:#fff;
+    cursor:none; /* custom cursor */
+    }
+    
+    section{
+    padding:80px 10%;
+    }
+
+    /* ================= CUSTOM CURSOR ================= */
+    .cursor {
+      width: 20px;
+      height: 20px;
+      border: 2px solid #8f94fb;
+      border-radius: 50%;
+      position: fixed;
+      pointer-events: none;
+      transform: translate(-50%, -50%);
+      transition: all 0.1s ease;
+      z-index: 9999;
+    }
+
+    .cursor-dot {
+      width: 6px;
+      height: 6px;
+      background: #8f94fb;
+      border-radius: 50%;
+      position: fixed;
+      pointer-events: none;
+      transform: translate(-50%, -50%);
+      z-index: 9999;
+    }
+    
+    /* ================= NAVBAR ================= */
+    .navbar{
+    position:fixed;
+    width:100%;
+    top:0;
+    left:0;
+    padding:20px 10%;
+    background:rgba(0,0,0,0.4);
+    backdrop-filter:blur(10px);
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    z-index:1000;
+    }
+    
+    .nav-left{
+    font-size:22px;
+    font-weight:700;
+    }
+    
+    .navbar a{
+    color:#fff;
+    text-decoration:none;
+    margin-left:25px;
+    font-weight:500;
+    position:relative;
+    }
+
+    /* Navbar hover effect */
+    .navbar a::after{
+      content:"";
+      position:absolute;
+      width:0%;
+      height:2px;
+      left:0;
+      bottom:-5px;
+      background:#8f94fb;
+      transition:0.3s;
+    }
+
+    .navbar a:hover::after{
+      width:100%;
+    }
+    
+    .navbar a.active{
+    color:#8f94fb;
+    }
+    
+    /* ================= HERO ================= */
+    .hero {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 80px 10%;
+      flex-wrap: wrap;
+    }
+    
+    .hero h1 {
+      font-size: 60px;
+      background: linear-gradient(90deg, #ffffff, #6366f1);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+    
+    .hero p {
+      margin: 20px 0;
+      font-size: 18px;
+      opacity: 0.8;
+    }
+    
+    .hero-buttons {
+      margin-top: 20px;
+    }
+    
+    .btn {
+      padding: 12px 25px;
+      border-radius: 30px;
+      text-decoration: none;
+      margin-right: 15px;
+      font-weight: 500;
+    }
+    
+    .primary {
+      background: #6366f1;
+      color: white;
+    }
+    
+    .secondary {
+      border: 2px solid #6366f1;
+      color: #6366f1;
+    }
+    
+    .hero-img img {
+      width: 300px;
+      border-radius: 50%;
+      box-shadow: 0 0 30px rgba(99,102,241,0.5);
+    }
+    
+    /* Buttons */
+    .hero-buttons{
+    display:flex;
+    gap:25px;
+    flex-wrap:wrap;
+    }
+    
+    .btn{
+    padding:15px 30px;
+    border-radius:12px;
+    text-decoration:none;
+    font-weight:600;
+    font-size:18px;
+    transition:0.3s ease;
+    display:inline-block;
+    }
+    
+    .primary{
+    background:linear-gradient(90deg,#6366f1,#8b5cf6);
+    color:#fff;
+    box-shadow:0 10px 25px rgba(99,102,241,0.4);
+    }
+    
+    .primary:hover{
+    transform:translateY(-5px) scale(1.05);
+    box-shadow:0 15px 35px rgba(99,102,241,0.6);
+    }
+    
+    .secondary{
+    border:2px solid #6366f1;
+    color:#818cf8;
+    }
+    
+    .secondary:hover{
+    background:#6366f1;
+    color:#fff;
+    transform:translateY(-5px) scale(1.05);
+    }
+    
+    /* ================= ABOUT ================= */
+    .about-content{
+    display:flex;
+    align-items:center;
+    gap:50px;
+    flex-wrap:wrap;
+    margin-top:40px;
+    }
+    
+    .profile-img{
+    width:280px;
+    border-radius:20px;
+    box-shadow:0 10px 30px rgba(0,0,0,0.5);
+    }
+    
+    .about-text{
+    flex:1;
+    }
+    
+    /* ================= CARDS ================= */
+    .project-card,
+    .education-card,
+    .contact-box{
+    background:rgba(255,255,255,0.05);
+    padding:30px;
+    border-radius:15px;
+    margin-top:20px;
+    border:1px solid rgba(255,255,255,0.1);
+    transition:0.3s;
+    }
+    
+    .project-card:hover,
+    .education-card:hover{
+    transform:translateY(-8px);
+    border-color:#8f94fb;
+    }
+
+    /* ================= SKILLS HOVER ================= */
+    .skills-list{
+    display:flex;
+    flex-wrap:wrap;
+    gap:15px;
+    margin-top:20px;
+    }
+    
+    .skills-list span{
+    background:rgba(255,255,255,0.08);
+    padding:12px 25px;
+    border-radius:10px;
+    transition:0.3s;
+    cursor:pointer;
+    position:relative;
+    overflow:hidden;
+    }
+
+    .skills-list span:hover{
+    transform:translateY(-5px) scale(1.05);
+    background:linear-gradient(90deg,#6366f1,#8b5cf6);
+    color:#fff;
+    box-shadow:0 10px 25px rgba(99,102,241,0.6);
+    }
+
+    .skills-list span::before{
+    content:"";
+    position:absolute;
+    top:0;
+    left:-100%;
+    width:100%;
+    height:100%;
+    background:linear-gradient(120deg,transparent,rgba(255,255,255,0.5),transparent);
+    transition:0.5s;
+    }
+
+    .skills-list span:hover::before{
+    left:100%;
+    }
+    
+    /* ================= EDUCATION ================= */
+    .education-container{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+    gap:30px;
+    margin-top:40px;
+    }
+    
+    /* ================= CONTACT ================= */
+    .contact{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:40px;
+    margin-top:40px;
+    }
+    
+    .contact form input,
+    .contact form textarea{
+    width:100%;
+    padding:12px;
+    margin-bottom:15px;
+    background:#111;
+    border:none;
+    border-radius:8px;
+    color:#fff;
+    }
+    
+    .btn{
+    display:inline-block;
+    padding:12px 25px;
+    border-radius:8px;
+    text-decoration:none;
+    font-weight:600;
+    background:linear-gradient(90deg,#667eea,#764ba2);
+    color:#fff;
+    border:none;
+    cursor:pointer;
+    }
+    
+    .contact-info div{
+    margin-bottom:15px;
+    }
+    
+    /* ================= FOOTER ================= */
+    footer{
+    text-align:center;
+    padding:20px;
+    background:#000;
+    margin-top:40px;
+    }
+    
+    @media(max-width:768px){
+    .contact{
+    grid-template-columns:1fr;
+    }
+    .about-content{
+    flex-direction:column;
+    }
+    .hero h1{
+    font-size:40px;
+    }
+    }
+  </style>
+</head>
+
+<body>
+
+<!-- CUSTOM CURSOR -->
+<div class="cursor"></div>
+<div class="cursor-dot"></div>
+
+<nav class="navbar">
+  <div class="nav-left">SS</div>
+  <div class="nav-right">
+    <a href="#home" class="nav-link">Home</a>
+    <a href="#about" class="nav-link">About</a>
+    <a href="#projects" class="nav-link">Projects</a>
+    <a href="#experience" class="nav-link">Experience</a>
+    <a href="#education" class="nav-link">Education</a>
+    <a href="#skills" class="nav-link">Skills</a>
+    <a href="#contact" class="nav-link">Contact</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<!-- HERO -->
+<section id="home" class="hero">
+  <div class="hero-content">
+    <h1>Shreya Shinde</h1>
+
+<h2>
+  Software Developer | ASP.NET Core | Full Stack Developer | MERN Stack
+</h2>
+
+<p>
+  Computer Science Engineering Graduate with hands-on experience in
+  ASP.NET Core Web API, Full Stack Web Development, REST API development,
+  and SQL database integration.
+
+  Skilled in C#, ASP.NET Core, Entity Framework Core, MERN Stack,
+  Python, React.js, Node.js, Flask, and MongoDB.
+
+  Passionate about building scalable, responsive, and real-world software solutions.
+  Actively seeking Software Developer and Full Stack Developer opportunities.
+</p>
+
+    <div class="hero-buttons">
+      <a href="#contact" class="btn primary">✈ Get In Touch</a>
+      <a href="#projects" class="btn secondary">💼 View Work</a>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <h2>About Me</h2>
+  <div class="about-content">
+      <img src="C:\Users\Saurabh vaidya\Downloads\WhatsApp Image 2026-02-14 at 2.25.09 PM.jpeg" class="profile-img">
+      <div class="about-text">
+        <p>
+  Hello! I am Shreya Shinde, a Computer Science Engineering Graduate and Full Stack Developer
+  passionate about building scalable web applications and backend systems using ASP.NET Core,
+  MERN Stack, and Python technologies.
+</p>
+
+<p>
+  I have hands-on experience developing REST APIs, authentication systems,
+  database-integrated applications, and responsive frontend interfaces.
+  Skilled in C#, ASP.NET Core Web API, Entity Framework Core, SQL, React.js,
+  Node.js, Flask, and MongoDB.
+</p>
+
+<p>
+  I enjoy solving real-world problems, learning modern technologies,
+  and contributing to impactful software projects in collaborative environments.
+</p>
+      </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <h2>Projects</h2>
+
+  <div class="project-card">
+  <h3>Employee Management System API | ASP.NET Core Web API</h3>
+
+  <p>
+    Developed a RESTful Web API for employee management with complete CRUD operations.
+    Integrated SQLite database using Entity Framework Core and tested APIs using Swagger and Postman.
+
+    <br><br>
+
+    <strong>Tech Stack:</strong>
+    ASP.NET Core Web API, C#, Entity Framework Core, SQLite, Swagger
+
+    <br><br>
+
+    <strong>GitHub:</strong>
+    <a href="https://github.com/shreyashinde561/Employee-Management-System-API"
+       target="_blank"
+       style="color:#8f94fb;">
+       View Repo
+    </a>
+  </p>
+</div>
+
+
+<div class="project-card">
+  <h3>Team Task Manager App | Flask Full Stack Application</h3>
+
+  <p>
+    Built a full-stack task management application with authentication,
+    role-based access control, task assignment, and tracking features for multiple users.
+
+    <br><br>
+
+    <strong>Tech Stack:</strong>
+    Python, Flask, MySQL, HTML, CSS, Bootstrap
+
+    <br><br>
+
+    <strong>GitHub:</strong>
+    <a href="https://github.com/shreyashinde561/Task-Manager-App"
+       target="_blank"
+       style="color:#8f94fb;">
+       View Repo
+    </a>
+
+    <br><br>
+
+    <strong>Live Demo:</strong>
+    <a href="https://task-manager-app-production-2f3d.up.railway.app"
+       target="_blank"
+       style="color:#8f94fb;">
+       View Live
+    </a>
+  </p>
+</div>
+
+
+<div class="project-card">
+  <h3>Food Delivery Web Application | MERN Stack</h3>
+
+  <p>
+    Built and deployed a full-stack food delivery platform with user authentication,
+    cart functionality, and responsive UI.
+
+    Developed RESTful APIs using Node.js and Express.js,
+    integrated MongoDB, and implemented login/signup and order placement features.
+
+    <br><br>
+
+    <strong>Tech Stack:</strong>
+    React.js, Node.js, Express.js, MongoDB
+
+    <br><br>
+
+    <strong>GitHub:</strong>
+    <a href="https://github.com/shreyashinde561/shreya-food-delivery-app"
+       target="_blank"
+       style="color:#8f94fb;">
+       View Repo
+    </a>
+  </p>
+</div>
+
+
+<div class="project-card">
+  <h3>CropGuard – Crop Disease Prediction | Deep Learning</h3>
+
+  <p>
+    Developed a CNN-based model achieving ~92% accuracy for crop disease detection.
+    Built preprocessing, model training, prediction, and evaluation pipeline.
+
+    <br><br>
+
+    <strong>Tech Stack:</strong>
+    Python, TensorFlow, Keras, OpenCV
+
+    <br><br>
+
+    <strong>GitHub:</strong>
+    <a href="https://github.com/shreyashinde561/CropGuard"
+       target="_blank"
+       style="color:#8f94fb;">
+       View Repo
+    </a>
+  </p>
+</div>
+
+
+<div class="project-card">
+  <h3>Mental Health Management System | MERN Stack</h3>
+
+  <p>
+    Developed a full-stack mental health support platform with secure APIs,
+    authentication, appointment booking, and responsive frontend.
+
+    <br><br>
+
+    <strong>Tech Stack:</strong>
+    React.js, Node.js, Express.js, MongoDB
+
+    <br><br>
+
+    <strong>GitHub:</strong>
+    <a href="https://github.com/shreyashinde561"
+       target="_blank"
+       style="color:#8f94fb;">
+       View GitHub
+    </a>
+  </p>
+</div>
+
+  <div class="project-card">
+    <h3>Personal Portfolio Website</h3>
+    <p>
+      Developed a responsive portfolio using HTML, CSS, and JavaScript. Ensured cross-device compatibility and clean UI design.
+    </p>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <h2>Experience</h2>
+
+  <div class="project-card">
+    <h3>Python Full Stack Developer Intern – EduSkills Academy</h3>
+    <span>Jan 2025 – Mar 2025</span>
+    <ul>
+      <li>Developed full-stack web applications using Python, Flask, and MySQL.</li>
+      <li>Implemented REST APIs, authentication, and database operations.</li>
+      <li>Gained hands-on experience in building real-world projects and debugging.</li>
+    </ul>
+  </div>
+
+  <div class="project-card">
+    <h3>AI/ML Intern – Google for Developers</h3>
+    <span>Jul 2024 – Sep 2024</span>
+    <ul>
+      <li>Built a CNN-based crop disease prediction model achieving ~92% accuracy.</li>
+      <li>Worked on data preprocessing, model evaluation, and pipeline development.</li>
+      <li>Learned end-to-end AI/ML workflow and model deployment basics.</li>
+    </ul>
+  </div>
+
+  <div class="project-card">
+    <h3>Android Developer Intern – EduSkills / AICTE</h3>
+    <span>Oct 2024 – Dec 2024</span>
+    <ul>
+      <li>Developed Android app features with Java and XML.</li>
+      <li>Implemented UI components and basic backend integration.</li>
+      <li>Collaborated in a team to deliver project milestones on time.</li>
+    </ul>
+  </div>
+
+</section>
+
+<!-- EDUCATION -->
+<section id="education">
+<h2>Education</h2>
+
+<div class="education-container">
+<div class="education-card">
+<h3>B.E</h3>
+<p>Sipna College of Engineering and Technology, Amravati</p>
+<p>2022 – 2026</p>
+ <p>CGPA: 8.0</p>
+</div>
+
+<div class="education-card">
+<h3>HSC</h3>
+<p>Adarsh Junior College</p>
+<p>2021 – 2022</p>
+ <p>Percentage: 83.67%</p>
+</div>
+
+<div class="education-card">
+<h3>SSC</h3>
+<p>Ratnabai Rathi Highschool</p>
+<p>2019 - 2020</p>
+<p>Percentage: 91%</p> 
+</div>
+</div>
+</section>
+
+<!-- SKILLS -->
+<!-- SKILLS -->
+<section id="skills">
+  <h2>Skills</h2>
+
+  <div class="skills-list">
+
+    <span>C#</span>
+    <span>ASP.NET Core</span>
+    <span>Entity Framework Core</span>
+    <span>REST APIs</span>
+    <span>Swagger</span>
+    <span>LINQ</span>
+
+    <span>Java</span>
+    <span>Python</span>
+    <span>JavaScript</span>
+
+    <span>MERN Stack</span>
+    <span>React.js</span>
+    <span>Node.js</span>
+    <span>Express.js</span>
+
+    <span>Flask</span>
+
+    <span>HTML</span>
+    <span>CSS</span>
+    <span>Bootstrap</span>
+
+    <span>SQL</span>
+    <span>MySQL</span>
+    <span>MongoDB</span>
+    <span>SQLite</span>
+
+    <span>Git</span>
+    <span>GitHub</span>
+    <span>Postman</span>
+    <span>VS Code</span>
+
+    <span>OOPs</span>
+    <span>DBMS</span>
+    <span>Data Structures</span>
+    <span>SDLC</span>
+
+    <span>Machine Learning</span>
+    <span>CNN</span>
+    <span>AI/ML</span>
+
+  </div>
+</section>
+<!-- CONTACT -->
+<section id="contact">
+<h2>Get In Touch</h2>
+
+<div class="contact">
+<form>
+<input type="text" placeholder="Your Name">
+<input type="email" placeholder="Your Email">
+<textarea rows="5" placeholder="Your Message"></textarea>
+<button class="btn">Send Message</button>
+</form>
+
+<div class="contact-info">
+<div><strong>Email:</strong> shreyashinde561@gmail.com</div>
+<div><strong>Phone:</strong> +91 9527739860</div>
+<div><strong>Location:</strong> Amravati, Maharashtra</div>
+</div>
+</div>
+</section>
+
+<footer>
+© 2026 Shreya Shinde | All Rights Reserved
+</footer>
+
+<script>
+const cursor = document.querySelector(".cursor");
+const dot = document.querySelector(".cursor-dot");
+
+document.addEventListener("mousemove", (e) => {
+  cursor.style.top = e.clientY + "px";
+  cursor.style.left = e.clientX + "px";
+  dot.style.top = e.clientY + "px";
+  dot.style.left = e.clientX + "px";
+});
+</script>
+
+</body>
+</html>
